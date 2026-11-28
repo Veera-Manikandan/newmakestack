@@ -1,0 +1,7 @@
+import { HttpError } from '../utils/httpError.js';
+export const validate = (schema) => (req, res, next) => {
+  const result = schema.safeParse({ body: req.body, params: req.params, query: req.query });
+  if (!result.success) return next(new HttpError(400, 'Invalid request', result.error.flatten()));
+  req.validated = result.data;
+  next();
+};
